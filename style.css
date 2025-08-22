@@ -1,0 +1,680 @@
+/* Réinitialise les marges et paddings par défaut de tous les éléments */
+* {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+
+/* Style général du corps de la page */
+/* Barre de navigation principale, sticky en haut de la page avec effet de flou et ombre */
+body {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-size: 16px;
+}
+
+/* Barre de navigation principale, sticky en haut de la page avec effet de flou et ombre */
+header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 150px;
+  backdrop-filter: blur(5px);
+  background: rgba(255, 255, 255, 0.85); /* fond semi-transparent */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); /* ombre portée */
+  position: sticky;
+  left: 0;
+  top: 0;
+  z-index: 100;
+}
+/* Style du logo dans la navigation */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: uppercase;
+  font-family: fantasy;
+  font-size: 20px;
+}
+
+/* Taille de l'image du logo */
+.logo img {
+  width: 60px;
+  height: auto;
+  padding: 3px;
+}
+
+/* Menu de navigation horizontal */
+nav ul {
+  display: flex;
+}
+
+/* Suppression des puces et espacement des éléments du menu */
+nav ul li {
+  margin: 20px;
+  list-style: none;
+}
+
+/* Style des liens du menu */
+nav ul li a {
+  text-decoration: none;
+  color: #444;
+  text-transform: capitalize;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+/* Effet au survol des liens du menu */
+nav ul li a:hover {
+  color: #fff;
+  background: linear-gradient(
+    to right,
+    rgb(244, 255, 31),
+    rgb(217, 245, 10)
+  ); /* Inverse le dégradé au survol */
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(253, 216, 8, 0.15);
+}
+/* Bouton principal avec dégradé vert et coins arrondis */
+.btn1 {
+  background: linear-gradient(to right, rgb(217, 245, 10), rgb(244, 255, 31));
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  width: 250px;
+}
+.btn1::after{
+  content: "maintenant";
+  color: aliceblue;
+
+}
+.btn1:hover::after{
+  color: #565353; /* Change la couleur du texte */
+  transform: scale(1.05); /* Légère mise à l'échelle */
+  transition: all 0.3s ease; /* Animation douce */
+}
+.btn1:hover {
+  background: linear-gradient(
+    to right,
+    rgb(244, 255, 31),
+    rgb(217, 245, 10)
+  ); /* Inverse le dégradé au survol */
+  color: #565353; /* Change la couleur du texte */
+  transform: scale(1.05); /* Légère mise à l'échelle */
+  transition: all 0.3s ease; /* Animation douce */
+}
+
+/* Style du texte dans le bouton principal */
+.btn1 a {
+  text-decoration: none;
+  color: azure;
+  transition: color 1s ease;
+}
+/* Effet au survol du texte du bouton principal */
+.btn1 a:hover {
+  color: #565353;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+@media (max-width: 900px) {
+  nav ul{
+    display: none;
+  }
+  .btn1::after{
+    content: "";
+  }
+  .btn1{
+    width: 150px;
+  }
+  .logo h1{
+    font-size: 30px;
+  }
+  .logo img {
+     width: 50px;
+  height: auto;
+  }
+}
+/* ================= Section d'accueil ================= */
+/* Bloc principal de la section d'accueil, place le texte à gauche et l'image à droite */
+.accueil {
+  display: flex; /* Affiche le contenu en ligne (texte + image) */
+  align-items: center; /* Centre verticalement */
+  justify-content: space-between; /* Espace entre le texte et l'image */
+  padding: 60px 10%; /* Espace autour de la section */
+  background: #fffbe7; /* Jaune très pâle pour rappeler la nourriture */
+  margin: 50px 0 50px 0; /* Espace au-dessus et en dessous */
+}
+
+/* Bloc contenant le texte d'accueil */
+.accueil-contenu {
+  max-width: 500px; /* Largeur maximale du texte */
+}
+
+/* Titre principal de la section d'accueil */
+.accueil h2 {
+  font-size: 2.5em; /* Très grand titre */
+  color: #222; /* Couleur foncée */
+  margin-bottom: 20px; /* Espace sous le titre */
+}
+
+/* Petit texte d'accroche sous le titre */
+.accueil p {
+  font-size: 1.2em; /* Texte un peu plus grand */
+  margin-bottom: 30px; /* Espace sous le texte */
+  color: #444; /* Gris foncé */
+}
+
+/* Image de la section d'accueil (plat appétissant) */
+.accueil-image img {
+  width: 350px; /* Largeur de l'image */
+  border-radius: 20px; /* Coins arrondis */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); /* Ombre douce */
+}
+/* Deuxième style de bouton (exemple pour d'autres actions) */
+.btn2 {
+  background: linear-gradient(
+    to right,
+    rgb(253, 216, 8),
+    rgb(171, 196, 26)
+  ); /* Dégradé jaune-vert */
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  width: 250px;
+  text-decoration: none;
+  color: azure;
+}
+/* Effet au survol du bouton secondaire */
+.btn2:hover {
+  color: #565353; /* Change la couleur du texte */
+  transform: scale(1.05); /* Légère mise à l'échelle */
+  transition: all 0.3s ease; /* Animation douce */
+  background: linear-gradient(
+    to right,
+    rgb(171, 196, 26),
+    rgb(253, 216, 8)
+  ); /* Inverse le dégradé au survol */
+}
+@media (max-width: 900px) {
+  .accueil{
+    display: flex;
+    flex-direction: column;
+  }
+  .accueil-image img{
+    margin: 20px;
+  }
+  .btn2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+/* ================= Section Menu ================= */
+/* Section principale du menu */
+.menu {
+  padding: 60px 10% 60px 10%;
+  background: #fff;
+}
+
+/* Titre du menu */
+.menu h2 {
+  text-align: center;
+  font-size: 2.3em;
+  color: #22222282;
+  margin-bottom: 40px;
+}
+
+/* Chaque catégorie (pizza, viande, etc.) */
+.menu-categorie {
+  margin-bottom: 40px;
+}
+.menu-categorie h3 {
+  font-size: 1.6em;
+  color: #fdd808;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Liste horizontale des plats */
+.menu-liste {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 30px;
+}
+
+/* Bloc individuel d'un plat */
+.menu-item {
+  background: #fffbe7;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+  padding: 22px 18px 18px 18px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-item:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(253, 216, 8, 0.13);
+}
+
+/* Image du plat */
+.menu-item img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 3px solid #fdd80833;
+  background: #fff;
+}
+
+/* Nom du plat */
+.menu-item h4 {
+  font-size: 1.15em;
+  color: #222;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* Description du plat */
+.menu-item p {
+  font-size: 0.98em;
+  color: #555;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Prix du plat */
+.prix {
+  font-weight: bold;
+  color: #bfa100;
+  font-size: 1.1em;
+  margin-bottom: 12px;
+}
+
+/* Bouton ajouter au panier (réutilise .btn2) */
+.menu-item .btn2 {
+  width: 100%;
+  margin-top: auto;
+  font-size: 1em;
+  padding: 7px 0;
+}
+@media (max-width: 900px) {
+  .menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+  .menu-liste {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+}
+/* ================= Section Panier ================= */
+.panier {
+  background: #fffbe7;
+  padding: 50px 10% 40px 10%;
+  margin: 40px 0;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+.panier h2 {
+  text-align: center;
+  color: #555;
+  font-size: 2em;
+  margin-bottom: 30px;
+}
+.panier-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 25px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.panier-table th,
+.panier-table td {
+  padding: 14px 8px;
+  text-align: center;
+}
+.panier-table th {
+  background: #fdd808;
+  color: #222;
+  font-weight: bold;
+  font-size: 1.1em;
+}
+.panier-table tr:nth-child(even) {
+  background: #fffbe7;
+}
+.panier-table tr:nth-child(odd) {
+  background: #fff;
+}
+.panier-table button.btn3 {
+  padding: 5px 12px;
+  font-size: 0.95em;
+  width: auto;
+  background: #fdd808;
+  border-radius: 10px;
+}
+.panier-total {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2em;
+  margin-bottom: 20px;
+  color: #222;
+}
+.panier-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+}
+.panier-actions .btn3,
+.panier-actions .btn3 {
+  min-width: 160px;
+  font-size: 1em;
+}
+@media (max-width: 900px) {
+  .panier-table th {
+    font-size: 12px;
+  }
+  .panier-table td {
+    font-size: 12px;
+  }
+}
+/* ================= Section À propos ================= */
+.propos {
+  background: #fff;
+  padding: 60px 10% 60px 10%;
+  margin: 40px 0;
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+.propos-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.propos-image img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  border: 5px solid #fdd80833;
+  background: #fffbe7;
+}
+.propos-content {
+  flex: 1;
+  min-width: 250px;
+}
+.propos-content h2 {
+  font-size: 2em;
+  color: #555;
+  margin-bottom: 10px;
+}
+.propos-content blockquote {
+  font-style: italic;
+  color: #bfa100;
+  margin-bottom: 18px;
+  font-size: 1.1em;
+}
+.propos-content p {
+  color: #444;
+  font-size: 1.08em;
+  margin-bottom: 18px;
+  line-height: 1.7;
+}
+.propos-valeurs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.propos-valeurs li {
+  background: #fffbe7;
+  color: #222;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 1em;
+  box-shadow: 0 2px 8px rgba(253, 216, 8, 0.07);
+}
+@media (max-width: 900px) {
+  .propos-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .propos-image img {
+    width: 140px;
+    height: 140px;
+  }
+}
+/* ================= Section Contact ================= */
+.contact {
+  background: rgb(255, 255, 255);
+  padding: 60px 10% 60px 10%;
+  margin: 40px 0;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+}
+.contact-wrapper {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+}
+.contact-info {
+  flex: 1;
+  min-width: 50%;
+  margin-bottom: 20px;
+}
+.contact-info h2 {
+  color: #222;
+  font-size: 2em;
+  margin-bottom: 10px;
+}
+.contact-info p {
+  color: #444;
+  margin-bottom: 18px;
+}
+.contact-info ul {
+  list-style: none;
+  padding: 0;
+  color: #bfa100;
+  font-size: 1.08em;
+}
+.contact-info li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  column-gap: 25px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 28px 22px 22px 22px;
+}
+.contact-form h3 {
+  color: #222;
+  font-size: 1.2em;
+  margin-bottom: 10px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 350px;
+}
+.form-group label {
+  font-weight: 500;
+  color: #bfa100;
+  margin-bottom: 2px;
+  font-size: 1em;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.contact-form input,
+.contact-form textarea {
+  border: 1.5px solid #fdd808;
+  border-radius: 8px;
+  padding: 12px 10px;
+  font-size: 1em;
+  background: #fffbe7;
+  color: #222;
+  transition: border 0.2s, box-shadow 0.2s;
+  resize: none;
+  margin: 8px;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border: 2px solid #bfa100;
+  box-shadow: 0 0 0 2px #fdd80855;
+}
+button {
+  align-self: center;
+  margin-top: 8px;
+  font-size: 1.05em;
+  padding: 10px 28px;
+  background: linear-gradient(to right, rgb(244, 255, 31), rgb(217, 245, 10));
+  border-radius: 20px;
+  font-size: 15px;
+  color: aliceblue;
+  text-align: center;
+}
+.form-confirmation {
+  margin-top: 12px;
+  color: #1a7f1a;
+  background: #eaffea;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 500;
+  font-size: 1em;
+  display: none;
+}
+@media (max-width: 900px) {
+  .propos-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .propos-image img {
+    width: 140px;
+    height: 140px;
+  }
+  .contact-wrapper {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .contact-form {
+    padding: 18px 8px 14px 8px;
+  }
+}
+/* ================= Pied de page (footer) ================= */
+.footer {
+  background: linear-gradient(to right, rgb(244, 255, 31), rgb(217, 245, 10));
+  color: #080808;
+  padding: 40px 0 0 0;
+  margin-top: 40px;
+  font-size: 1em;
+}
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 5vw 20px 5vw;
+  gap: 24px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3em;
+  font-weight: bold;
+}
+.footer-logo img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff9d6;
+  padding: 4px;
+}
+.footer-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  color: #ffd60a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.footer-social {
+  display: flex;
+  gap: 14px;
+}
+.footer-social a {
+  color: #ffd60a;
+  font-size: 1.3em;
+  transition: color 0.2s;
+}
+.footer-social a:hover {
+  color: #fff;
+}
+.footer-bottom {
+  background: #1a1a1a;
+  color: #fff9d6;
+  text-align: center;
+  padding: 14px 0 10px 0;
+  font-size: 0.98em;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+@media (max-width: 800px) {
+  .footer-content {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 0 4vw 20px 4vw;
+  }
+  .footer-logo {
+    margin-bottom: 8px;
+  }
+  .footer-links {
+    margin-bottom: 8px;
+  }
+}
